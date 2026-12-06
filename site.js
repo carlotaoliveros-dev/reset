@@ -4,11 +4,32 @@
   const ENDPOINT = 'https://api.web3forms.com/submit';
   const CONTACT = 'resett.info@gmail.com';
 
+  // ===== VENTA DE ENTRADAS: lo único que hay que tocar =====
+  // PAY_URL: enlace de pago (Stripe Payment Link o SumUp). Vacío = la web invita a dejar el email.
+  // PRICE: precio que se muestra junto al botón, solo el número (ej. '15'). Vacío = no se muestra.
+  const PAY_URL = '';
+  const PRICE = '';
+  // ==========================================================
+
   const MSG = {
     email: 'Escribe un email válido, por ejemplo tu@email.com.',
     required: 'Rellena este campo.',
     consent: 'Marca la casilla para poder apuntarte.'
   };
+
+  if (PAY_URL) {
+    document.querySelectorAll('[data-buy]').forEach(a => {
+      a.href = PAY_URL;
+      a.removeAttribute('target');
+      const l = a.querySelector('[data-buy-label]');
+      if (l) l.textContent = a.dataset.buyText || 'Comprar mi entrada';
+    });
+    document.querySelectorAll('[data-buy-note]').forEach(n => { n.textContent = 'Pago seguro con tarjeta. Te llega el justificante por email al momento.'; });
+    document.querySelectorAll('[data-buy-alt]').forEach(n => { n.hidden = false; });
+  }
+  if (PRICE) {
+    document.querySelectorAll('[data-price]').forEach(p => { p.textContent = 'Entrada: ' + PRICE + ' €'; p.hidden = false; });
+  }
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
