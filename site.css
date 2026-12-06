@@ -343,3 +343,23 @@ body .t-cherry .hero .form-card :focus-visible{outline-color:var(--cherry)}
 [data-page=marcas] .hero{padding-top:28px}
 [data-page=marcas] .hero .wordmark{font-size:clamp(88px,11vw,160px)}
 [data-page=marcas] .skip:focus-visible{outline-color:var(--cherry)}
+
+/* Apartado de compra (chicas.html#comprar) */
+.ticket-s{padding-top:72px}
+.ticket{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);background:var(--paper);border-radius:28px;box-shadow:inset 0 0 0 1.5px var(--line),0 24px 50px -34px rgba(60,3,7,.45);overflow:hidden}
+.ticket-main{padding:36px 40px}
+.ticket-main h2{margin-bottom:18px}
+.ticket-main h3{margin:26px 0 8px}
+.ticket-info{list-style:none;display:grid;gap:10px}
+.ticket-info li{font-size:17px}
+.ticket-info b{display:block;font-family:var(--serif);font-weight:400;font-size:14px;letter-spacing:.06em;text-transform:uppercase;opacity:.8}
+.ticket-buy{padding:36px 32px;background:var(--green-soft);border-left:2px dashed var(--line);display:flex;flex-direction:column;justify-content:center}
+.ticket-buy .btn{width:100%}
+.ticket-terms{list-style:none;margin:18px 0 6px;font-size:14.5px;line-height:1.45}
+.ticket-terms li{padding:6px 0;border-top:1px solid var(--line)}
+@media (max-width:760px){
+  .ticket{grid-template-columns:1fr;border-radius:22px}
+  .ticket-main,.ticket-buy{padding:26px 20px}
+  .ticket-buy{border-left:0;border-top:2px dashed var(--line)}
+  .ticket-s{padding-top:48px}
+}
